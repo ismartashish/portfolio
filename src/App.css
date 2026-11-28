@@ -284,31 +284,25 @@ img {
   pointer-events: none;
 }
 
-/* Hero Center Content - Clean, Elevated & Fully Centered */
+/* Hero Left Content - Clean, Left-Aligned */
 .hero-content {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 4.5rem 2rem;
+  padding: 4.5rem 3.5rem;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
 }
 
-.hero-center {
-  max-width: 860px;
+.hero-left {
+  max-width: 680px;
   width: 100%;
-  margin: 0 auto;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.role-badge {
-  background: rgba(255, 1, 79, 0.12) !important;
-  color: #ff014f !important;
-  border-color: rgba(255, 1, 79, 0.3) !important;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .hero-badge-group {
@@ -316,7 +310,8 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.2rem;
+  justify-content: flex-start;
 }
 
 .hero-badge {
@@ -1378,24 +1373,26 @@ footer p {
   }
 
   .hero-content {
-    padding: 3rem 1.5rem;
+    padding: 3rem 2rem;
+    justify-content: flex-start;
+  }
+
+  .hero-left {
+    max-width: 100%;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .hero-badge-group {
-    justify-content: center;
-  }
-
-  .hero-desc {
-    margin-left: auto;
-    margin-right: auto;
+    justify-content: flex-start;
   }
 
   .hero-cta-group {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .tool-icons {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .skills-category-grid {
@@ -1428,11 +1425,21 @@ footer p {
     width: 94%;
     margin: 1.5rem auto 2.5rem;
     border-radius: 18px;
-    min-height: 420px;
+    min-height: 400px;
   }
 
   .hero-content {
-    padding: 2.2rem 1rem;
+    padding: 2.2rem 1.1rem;
+    justify-content: flex-start;
+  }
+
+  .hero-left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-badge-group {
+    justify-content: flex-start;
   }
 
   .hero-cta-group {

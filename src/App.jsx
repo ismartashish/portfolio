@@ -259,18 +259,14 @@ export default function App() {
 
         <div className="hero-content">
           <motion.div
-            className="hero-left hero-center"
+            className="hero-left"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
             <div className="hero-badge-group">
-              <span className="hero-badge">👋 Welcome to my portfolio</span>
               <span className="hero-status">
-                <span className="status-dot"></span> AI Intern @ Ubuy Technologies
-              </span>
-              <span className="hero-status role-badge">
-                Available for AI / SWE Roles
+                <span className="status-dot"></span> Available for AI / SWE Roles
               </span>
             </div>
 
@@ -278,12 +274,6 @@ export default function App() {
               Building <span>Agentic AI, RAG</span>
               <br />& Intelligent Automation Systems 🤖
             </h1>
-
-            <p className="hero-desc">
-              B.Tech Computer Science student with strong Python fundamentals and hands-on experience in
-              <strong> AI/GenAI, LLMs, LangGraph multi-agent workflows, RAG pipelines, and REST APIs</strong>.
-              Currently an AI Intern building Python automation pipelines at Ubuy Technologies.
-            </p>
 
             <div className="hero-cta-group">
               <a

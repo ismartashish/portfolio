@@ -259,7 +259,7 @@ export default function App() {
 
         <div className="hero-content">
           <motion.div
-            className="hero-left"
+            className="hero-left hero-center"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -267,7 +267,10 @@ export default function App() {
             <div className="hero-badge-group">
               <span className="hero-badge">👋 Welcome to my portfolio</span>
               <span className="hero-status">
-                <span className="status-dot"></span> Available for AI / SWE Roles
+                <span className="status-dot"></span> AI Intern @ Ubuy Technologies
+              </span>
+              <span className="hero-status role-badge">
+                Available for AI / SWE Roles
               </span>
             </div>
 
@@ -314,21 +317,6 @@ export default function App() {
                 <span className="tech-badge"><SiMongodb /> MongoDB</span>
                 <span className="tech-badge"><SiDocker /> Docker</span>
                 <span className="tech-badge"><FaGitAlt /> Git</span>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="hero-right"
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-          >
-            <div className="hero-photo-wrapper">
-              <img src={myPhoto} alt="Ashish Kumar Jha" className="hero-photo main" />
-              <div className="experience-badge">
-                <span className="exp-number">AI Intern</span>
-                <span className="exp-text">Ubuy Technologies</span>
               </div>
             </div>
           </motion.div>

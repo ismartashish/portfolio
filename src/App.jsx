@@ -36,6 +36,7 @@ import {
 import { DiVisualstudio } from "react-icons/di";
 import "./App.css";
 import myPhoto from "./assets/photo.jpg";
+import heroVideo from "./assets/hero-video.mp4";
 
 const RESUME_URL = process.env.PUBLIC_URL + "/Ashish_Kumar_Jha_Resume.pdf";
 const HERO_VIDEO_URL = process.env.PUBLIC_URL + "/hero-video.mp4";
@@ -238,8 +239,21 @@ export default function App() {
           loop
           muted
           playsInline
+          src={heroVideo || HERO_VIDEO_URL}
+          ref={el => {
+            if (el) {
+              el.defaultMuted = true;
+              el.muted = true;
+              const playPromise = el.play();
+              if (playPromise !== undefined) {
+                playPromise.catch(() => {});
+              }
+            }
+          }}
         >
+          <source src={heroVideo} type="video/mp4" />
           <source src={HERO_VIDEO_URL} type="video/mp4" />
+          <source src="/portfolio/hero-video.mp4" type="video/mp4" />
         </video>
         <div className="hero-video-overlay" />
 

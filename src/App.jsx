@@ -142,33 +142,43 @@ function ContactForm() {
     setLoading(true);
     setError("");
 
+    const target = e.target;
     const formData = {
-      name: e.target[0].value,
-      email: e.target[1].value,
-      message: e.target[2].value
+      name: (target.elements.name ? target.elements.name.value : target[0].value).trim(),
+      email: (target.elements.email ? target.elements.email.value : target[1].value).trim(),
+      message: (target.elements.message ? target.elements.message.value : target[2].value).trim()
     };
 
+    const accessKey =
+      process.env.REACT_APP_WEB3FORMS_ACCESS_KEY ||
+      "748c8d18-251d-4b48-8b03-37f587252871";
+
     try {
-      const res = await fetch(
-        "https://portfoliobackend-o2jr.onrender.com/api/contact",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData)
-        }
-      );
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Portfolio Contact from ${formData.name}`,
+          from_name: "Ashish Kumar Jha Portfolio",
+          ...formData
+        })
+      });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
-      if (data.success) {
+      if (res.ok && data.success) {
         setSent(true);
-        e.target.reset();
-        setTimeout(() => setSent(false), 4000);
+        target.reset();
+        setTimeout(() => setSent(false), 5000);
       } else {
-        setError(data.message || "Something went wrong");
+        setError(data.message || "Failed to send message. Please email directly at aj5249308@gmail.com.");
       }
     } catch (err) {
-      setError("Network error. Try again later.");
+      setError("Network error. Please email directly at aj5249308@gmail.com.");
     } finally {
       setLoading(false);
     }
@@ -178,18 +188,35 @@ function ContactForm() {
     <>
       <form className="contact-form" onSubmit={handleSubmit}>
         <div className="form-row">
-          <input type="text" placeholder="Your Name" required />
-          <input type="email" placeholder="Your Email" required />
+          <input
+            name="name"
+            type="text"
+            placeholder="Your Name"
+            autoComplete="name"
+            required
+          />
+          <input
+            name="email"
+            type="email"
+            placeholder="Your Email"
+            autoComplete="email"
+            required
+          />
         </div>
 
-        <textarea placeholder="Your Message" rows="5" required />
+        <textarea
+          name="message"
+          placeholder="Your Message"
+          rows="5"
+          required
+        />
 
         <button type="submit" disabled={loading}>
           {loading ? "Sending..." : "Send Message"}
         </button>
       </form>
 
-      {sent && <p className="success-message">✅ Message sent successfully!</p>}
+      {sent && <p className="success-message">✅ Message sent successfully! I'll get back to you soon.</p>}
       {error && <p className="error-message">❌ {error}</p>}
     </>
   );

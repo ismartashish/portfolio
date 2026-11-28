@@ -38,6 +38,7 @@ import "./App.css";
 import myPhoto from "./assets/photo.jpg";
 
 const RESUME_URL = process.env.PUBLIC_URL + "/Ashish_Kumar_Jha_Resume.pdf";
+const HERO_VIDEO_URL = process.env.PUBLIC_URL + "/hero-video.mp4";
 
 /* ================= HEADER ================= */
 function Header() {
@@ -229,81 +230,95 @@ export default function App() {
       <Header />
 
       {/* ================= HERO ================= */}
-      <section className="hero-modern">
-        <motion.div
-          className="hero-left"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+      <section className="hero-modern has-video-bg">
+        {/* Full-section Background Video with Ambient Overlay */}
+        <video
+          className="hero-video-bg"
+          autoPlay
+          loop
+          muted
+          playsInline
         >
-          <div className="hero-badge-group">
-            <span className="hero-badge">👋 Welcome to my portfolio</span>
-            <span className="hero-status">
-              <span className="status-dot"></span> Available for AI / SWE Roles
-            </span>
-          </div>
+          <source src={HERO_VIDEO_URL} type="video/mp4" />
+        </video>
+        <div className="hero-video-overlay" />
 
-          <h1>
-            Building <span>Agentic AI, RAG</span>
-            <br />& Intelligent Automation Systems 🤖
-          </h1>
-
-          <p className="hero-desc">
-            B.Tech Computer Science student with strong Python fundamentals and hands-on experience in
-            <strong> AI/GenAI, LLMs, LangGraph multi-agent workflows, RAG pipelines, and REST APIs</strong>.
-            Currently an AI Intern building Python automation pipelines at Ubuy Technologies.
-          </p>
-
-          <div className="hero-cta-group">
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-            >
-              <FaFilePdf /> View Resume
-            </a>
-            <a
-              href={RESUME_URL}
-              download="Ashish_Kumar_Jha_Resume.pdf"
-              className="btn-secondary"
-            >
-              <FaDownload /> Download CV
-            </a>
-            <a href="#projects" className="btn-outline">
-              Explore Projects
-            </a>
-          </div>
-
-          <div className="hero-tools">
-            <span>🛠 Technologies & Tools I Work With:</span>
-            <div className="tool-icons">
-              <span className="tech-badge"><SiPython /> Python</span>
-              <span className="tech-badge"><SiFastapi /> FastAPI</span>
-              <span className="tech-badge"><SiPytorch /> PyTorch</span>
-              <span className="tech-badge"><FaReact /> React.js</span>
-              <span className="tech-badge"><FaNodeJs /> Node.js</span>
-              <span className="tech-badge"><SiMongodb /> MongoDB</span>
-              <span className="tech-badge"><SiDocker /> Docker</span>
-              <span className="tech-badge"><FaGitAlt /> Git</span>
+        <div className="hero-content">
+          <motion.div
+            className="hero-left"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="hero-badge-group">
+              <span className="hero-badge">👋 Welcome to my portfolio</span>
+              <span className="hero-status">
+                <span className="status-dot"></span> Available for AI / SWE Roles
+              </span>
             </div>
-          </div>
-        </motion.div>
 
-        <motion.div
-          className="hero-right"
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-        >
-          <div className="hero-photo-wrapper">
-            <img src={myPhoto} alt="Ashish Kumar Jha" className="hero-photo main" />
-            <div className="experience-badge">
-              <span className="exp-number">AI Intern</span>
-              <span className="exp-text">Ubuy Technologies</span>
+            <h1>
+              Building <span>Agentic AI, RAG</span>
+              <br />& Intelligent Automation Systems 🤖
+            </h1>
+
+            <p className="hero-desc">
+              B.Tech Computer Science student with strong Python fundamentals and hands-on experience in
+              <strong> AI/GenAI, LLMs, LangGraph multi-agent workflows, RAG pipelines, and REST APIs</strong>.
+              Currently an AI Intern building Python automation pipelines at Ubuy Technologies.
+            </p>
+
+            <div className="hero-cta-group">
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                <FaFilePdf /> View Resume
+              </a>
+              <a
+                href={RESUME_URL}
+                download="Ashish_Kumar_Jha_Resume.pdf"
+                className="btn-secondary"
+              >
+                <FaDownload /> Download CV
+              </a>
+              <a href="#projects" className="btn-outline">
+                Explore Projects
+              </a>
             </div>
-          </div>
-        </motion.div>
+
+            <div className="hero-tools">
+              <span>🛠 Technologies & Tools I Work With:</span>
+              <div className="tool-icons">
+                <span className="tech-badge"><SiPython /> Python</span>
+                <span className="tech-badge"><SiFastapi /> FastAPI</span>
+                <span className="tech-badge"><SiPytorch /> PyTorch</span>
+                <span className="tech-badge"><FaReact /> React.js</span>
+                <span className="tech-badge"><FaNodeJs /> Node.js</span>
+                <span className="tech-badge"><SiMongodb /> MongoDB</span>
+                <span className="tech-badge"><SiDocker /> Docker</span>
+                <span className="tech-badge"><FaGitAlt /> Git</span>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="hero-right"
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+          >
+            <div className="hero-photo-wrapper">
+              <img src={myPhoto} alt="Ashish Kumar Jha" className="hero-photo main" />
+              <div className="experience-badge">
+                <span className="exp-number">AI Intern</span>
+                <span className="exp-text">Ubuy Technologies</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </section>
 
       {/* ================= ABOUT ================= */}

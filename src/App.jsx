@@ -421,10 +421,17 @@ export default function App() {
         <p className="section-subtitle">Comprehensive toolkit across AI, Backend, Core CS, and Cloud</p>
 
         <div className="skills-category-grid">
-          <div className="skill-category-card">
+          {/* Featured Top Card: AI & Automation */}
+          <div className="skill-category-card featured-ai full-width">
             <div className="category-header">
-              <SiChatbot className="cat-icon" />
-              <h3>AI / GenAI & Automation</h3>
+              <div className="cat-header-left">
+                <SiChatbot className="cat-icon" />
+                <div>
+                  <h3>AI / GenAI & Automation</h3>
+                  <span className="cat-subtitle">Large Language Models, Multi-Agent Systems, RAG & Neural Networks</span>
+                </div>
+              </div>
+              <span className="cat-badge">Core Specialization</span>
             </div>
             <div className="skill-pills">
               <span>Large Language Models (LLMs)</span>
@@ -445,10 +452,16 @@ export default function App() {
             </div>
           </div>
 
+          {/* Programming & Core CS */}
           <div className="skill-category-card">
             <div className="category-header">
-              <SiPython className="cat-icon" />
-              <h3>Programming & Core CS</h3>
+              <div className="cat-header-left">
+                <SiPython className="cat-icon" />
+                <div>
+                  <h3>Programming & Core CS</h3>
+                  <span className="cat-subtitle">Languages & Core Principles</span>
+                </div>
+              </div>
             </div>
             <div className="skill-pills">
               <span>Python</span>
@@ -461,10 +474,16 @@ export default function App() {
             </div>
           </div>
 
+          {/* Backend & APIs */}
           <div className="skill-category-card">
             <div className="category-header">
-              <SiFastapi className="cat-icon" />
-              <h3>Backend & APIs</h3>
+              <div className="cat-header-left">
+                <SiFastapi className="cat-icon" />
+                <div>
+                  <h3>Backend & APIs</h3>
+                  <span className="cat-subtitle">API Architecture & Databases</span>
+                </div>
+              </div>
             </div>
             <div className="skill-pills">
               <span>REST APIs</span>
@@ -477,10 +496,16 @@ export default function App() {
             </div>
           </div>
 
+          {/* Frontend */}
           <div className="skill-category-card">
             <div className="category-header">
-              <FaReact className="cat-icon" />
-              <h3>Frontend</h3>
+              <div className="cat-header-left">
+                <FaReact className="cat-icon" />
+                <div>
+                  <h3>Frontend & UI</h3>
+                  <span className="cat-subtitle">Web Interfaces & Animation</span>
+                </div>
+              </div>
             </div>
             <div className="skill-pills">
               <span>React.js</span>
@@ -491,10 +516,16 @@ export default function App() {
             </div>
           </div>
 
-          <div className="skill-category-card full-width">
+          {/* Tools & Cloud */}
+          <div className="skill-category-card">
             <div className="category-header">
-              <SiDocker className="cat-icon" />
-              <h3>Tools, DevOps & Cloud</h3>
+              <div className="cat-header-left">
+                <SiDocker className="cat-icon" />
+                <div>
+                  <h3>Tools, DevOps & Cloud</h3>
+                  <span className="cat-subtitle">Deployment & Tooling</span>
+                </div>
+              </div>
             </div>
             <div className="skill-pills">
               <span>Git</span>
